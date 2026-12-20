@@ -4,14 +4,14 @@ use serde_json::json;
 use wbs_feedback_suppressor::M401F;
 
 fn main() {
-    let mut fbs = M401F::new();
-    fbs.set(json!({"depth_db": 12.0, "sens_db": 12.0}).as_object().unwrap()).unwrap();
-    // one second at 48 kHz, 2 kHz, 60 dB louder at its end than at its start
-    let mut x: Vec<f32> = (0..48000).map(|i| i as f32 / 48000.0).map(|t| 0.0005 * 1000f32.powf(t) * (t * 2000.0 * std::f32::consts::TAU).sin()).collect();
-    for block in x.chunks_mut(480) {
-        fbs.process(48000, &mut [block]); // one slice for each channel
+    let mut suppressor = M401F::new();
+    suppressor.set(json!({"depth_db": 12.0, "sens_db": 12.0}).as_object().unwrap()).unwrap();
+    // one second at 48 kilohertz, 2 kilohertz, 60 decibels louder at its end than at its start
+    let mut samples: Vec<f32> = (0..48000).map(|sample_index| sample_index as f32 / 48000.0).map(|seconds| 0.0005 * 1000f32.powf(seconds) * (seconds * 2000.0 * std::f32::consts::TAU).sin()).collect();
+    for block in samples.chunks_mut(480) {
+        suppressor.process(48000, &mut [block]); // one slice for each channel
     }
-    let m = fbs.meters();
-    println!("a howl at {} Hz, {} notch(es)", m["last_hz"], m["count"]);
-    assert!(m["count"].as_u64() >= Some(1) && (m["last_hz"].as_f64().unwrap() - 2000.0).abs() < 10.0);
+    let meters = suppressor.meters();
+    println!("a howl at {} hertz, {} notch(es)", meters["last_hz"], meters["count"]);
+    assert!(meters["count"].as_u64() >= Some(1) && (meters["last_hz"].as_f64().unwrap() - 2000.0).abs() < 10.0);
 }
