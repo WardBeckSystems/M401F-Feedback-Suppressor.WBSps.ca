@@ -21,7 +21,7 @@ use rustfft::{num_complex::Complex, FftPlanner};
 use serde_json::{json, Map, Value};
 use std::sync::Arc;
 
-/// An FFT of one size, planned once (the M466S's and AEC-1's, Ward-Beck-Plugin-Core inserts/src/m466 seconds.rs): forward on
+/// An FFT of one size, planned once (the M466S's and AEC-1's, Ward-Beck-Plugin-Core inserts/src/m466s.rs): forward on
 /// split real / imaginary buffers, in place, through a buffer and scratch of its own, so running it allocates nothing.
 struct Fft {
     forward: Arc<dyn rustfft::Fft<f32>>,
