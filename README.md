@@ -171,7 +171,7 @@ Insert id: `M401F`, in the list `MODULES` of [`wbs-inserts`](https://github.com/
 | Export | File | What it is |
 |---|---|---|
 | `const M401F` | [web/M401F.ts](web/M401F.ts) | – |
-| `const m401fFaces` | [web/M401F.ts](web/M401F.ts) | The M401Fs of a bucket (ids M401F, M401F.2 …). |
+| `const makeFeedbackSuppressorFaces` | [web/M401F.ts](web/M401F.ts) | The M401Fs of a bucket (ids M401F, M401F.2 …). |
 
 The bucket shell of the XTM (`src/modules/insert-rack.ts`) draws the panel and puts `data-ir-mod="<id>"` and `data-ir-key="<setting>"` on each control. The settings on this face: `depth_db`, `width`, `sens_db`, `setup`, `clear`, `insert`.
 
