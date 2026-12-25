@@ -30,3 +30,5 @@ Profile `7D 00 00 13 01`. Resources: ResourceList, DeviceInfo, State.
 | `racks/m401f/sens_db` | number |
 | `racks/m401f/setup` | bool |
 | `racks/m401f/width` | number |
+
+A further copy of a rack module is `racks/<module>-<number>/...`, with the same parameters.
