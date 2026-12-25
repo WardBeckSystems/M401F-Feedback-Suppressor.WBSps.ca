@@ -2,7 +2,7 @@
 
 ## Automated
 
-DSP: `cargo test` in [`rust/`](rust/) runs
+DSP: `cargo test` in [`rust/`](rust/Cargo.toml) runs
 
 - a simulated feedback loop (10 ms back to its input through two room resonances, the loop gain rising from −6 dB to
   +3 dB over unity in 6 s and held 6 s): held under 0 dBFS (it holds at about −47 dBFS) with at most three notches, one
@@ -28,5 +28,5 @@ Start the Audio Tap (`http://localhost:8467`) and open the XTM, PROCESSING → E
 2. With a microphone open in front of the loudspeaker, raise its gain slowly until it starts to ring: HOWL lights, a
    NOTCHES lamp lights and the screen shows the frequency; the ring stops. Raise it further: a second, a third.
 3. Play music with a long held note: no lamp lights.
-4. Hold SETUP during sound check and ring the room: the STATIC lamps (the last row) light; they stay after a restart.
+4. Push SETUP (it stays lit) and ring the room: the STATIC lamps (the last row) light; they stay after a restart.
 5. CLEAR: the dynamic lamps go out; with SETUP lit, the static ones too. IN out: straight through.

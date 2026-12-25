@@ -6,12 +6,11 @@
 | **M401F Feedback Suppressor** | FINDS EACH HOWL AND NOTCHES IT | [#echo-2](https://xtm.wbsps.ca/#echo-2) | new; from [M401](https://github.com/WardBeckSystems/MODULES.METER.M401-Noise-Suppressor) | [wbs-feedback-suppressor](https://github.com/WardBeckSystems/M401F-Feedback-Suppressor.WBSps.ca/tree/main/rust/src) |
 <!-- /made:top -->
 
-**M401F Feedback Suppressor** (2026|59), a module of the Ward-Beck XTM: PROCESSING → ECHO, the second bucket (ten of
-them; the first bucket holds the M705E echo cancellers and M705C crosstalk cancellers). One of the M401 Noise Suppressor
-family.
+The **M401F Feedback Suppressor** (2026|59) finds each howl and puts a narrow notch on it. It is in the M401 Noise
+Suppressor family.
 
-A venue PA, a press room, a studio audience, a talkback loudspeaker or a presenter's wedge rings: the M401F finds each
-howl and drops a narrow notch on it.
+- Use it for a venue PA (Public Address), a press room, a studio audience, a talkback loudspeaker or a presenter's wedge.
+- The XTM (Ward-Beck XTM console) shows ten of them in PROCESSING → ECHO, the second bucket.
 
 ## Front
 
@@ -47,12 +46,14 @@ Open the XTM at [#echo-2](https://xtm.wbsps.ca/#echo-2). The [Ward-Beck Audio Ta
 7. WATCH HOWL light. A notch stops the ring.
 <!-- /made:use -->
 
-Put it on the flow that feeds the loudspeaker (its RECEIVER), and send its output, `<source>.FeedbackFree`, to the
-loudspeaker in place of that flow.
+1. At RECEIVER, pick the flow that feeds the loudspeaker.
+2. Send the output, `<source>.FeedbackFree`, to the loudspeaker in place of that flow.
+3. At the sound check, push SETUP.
+4. Raise the microphones until the room rings, one ring at a time. A maximum of four howls go to the STATIC notches.
+5. Push SETUP again before the show.
 
-At the sound check, push SETUP and raise the microphones until the room rings, one ring at a time: up to four howls go to the
-STATIC notches and stay there, also after a restart. Push SETUP again before the show. From then on each new howl takes
-one of the eight dynamic notches, for 30 seconds.
+The STATIC notches stay after a restart. After SETUP is off, each new howl uses one of the eight dynamic notches.
+A dynamic notch is released after 30 seconds with no howl.
 
 ## Controls
 
@@ -158,10 +159,10 @@ Crate [`wbs-feedback-suppressor`](https://github.com/WardBeckSystems/M401F-Feedb
 | Public item | What it does |
 |---|---|
 | `struct M401F` | The M401F Feedback Suppressor: one instance for each flow, with its settings, its twelve notches and its detector. |
-| `fn new() -> M401F` (`M401F`) | Makes a suppressor, IN lit, with the defaults: DEPTH 12 dB, WIDTH 1/20 octave, SENS 12 dB, no notch. |
-| `fn process(&mut self, sample_rate: u32, chans: &mut [&mut [f32]])` (`M401F`) | Processes one block in place: `chans` is one slice a channel (planar); the same notches go on every channel. |
-| `fn settings(&self) -> Value` (`M401F`) | Gives the settings to save, as JSON: `insert`, `setup`, `depth_db`, `width`, `sens_db` and `fixed` (the static notches). |
-| `fn set(&mut self, c: &Map<String, Value>) -> Result<(), String>` (`M401F`) | Changes the settings that `c` names. |
+| `fn new() -> M401F` (`M401F`) | Makes a suppressor, IN lit, with the defaults: DEPTH 12 decibels, WIDTH 1/20 octave, SENS 12 decibels, no notch. |
+| `fn process(&mut self, sample_rate: u32, channels: &mut [&mut [f32]])` (`M401F`) | Processes one block in place: `channels` is one slice a channel (planar); the same notches go on every channel. |
+| `fn settings(&self) -> Value` (`M401F`) | Gives the settings to save, as JSON (JavaScript Object Notation): `insert`, `setup`, `depth_db`, `width`, `sens_db` and `fixed` (the static notches). |
+| `fn set(&mut self, changes: &Map<String, Value>) -> Result<(), String>` (`M401F`) | Changes the settings that `changes` names. |
 | `fn meters(&self) -> Value` (`M401F`) | Gives the lamps and the screen, as JSON: `howl`, `last_hz`, `count`, `notches` and `n1` … `n12`. |
 
 Insert id: `M401F`, in the list `MODULES` of [`wbs-inserts`](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts). Each one has the same hooks there (`Dsp`): `process`, `settings`, `set`, `meters`. Its meters: `lamp`, `setup`, `howl`, `last_hz`, `count`, `notches`, `n1`, `n2`, `n3`, `n4`, `n5`, `n6`, `n7`, `n8`, `n9`, `n10`, `n11`, `n12`.
@@ -196,16 +197,16 @@ use serde_json::json;
 use wbs_feedback_suppressor::M401F;
 
 fn main() {
-    let mut fbs = M401F::new();
-    fbs.set(json!({"depth_db": 12.0, "sens_db": 12.0}).as_object().unwrap()).unwrap();
-    // one second at 48 kHz, 2 kHz, 60 dB louder at its end than at its start
-    let mut x: Vec<f32> = (0..48000).map(|i| i as f32 / 48000.0).map(|t| 0.0005 * 1000f32.powf(t) * (t * 2000.0 * std::f32::consts::TAU).sin()).collect();
-    for block in x.chunks_mut(480) {
-        fbs.process(48000, &mut [block]); // one slice for each channel
+    let mut suppressor = M401F::new();
+    suppressor.set(json!({"depth_db": 12.0, "sens_db": 12.0}).as_object().unwrap()).unwrap();
+    // one second at 48 kilohertz, 2 kilohertz, 60 decibels louder at its end than at its start
+    let mut samples: Vec<f32> = (0..48000).map(|sample_index| sample_index as f32 / 48000.0).map(|seconds| 0.0005 * 1000f32.powf(seconds) * (seconds * 2000.0 * std::f32::consts::TAU).sin()).collect();
+    for block in samples.chunks_mut(480) {
+        suppressor.process(48000, &mut [block]); // one slice for each channel
     }
-    let m = fbs.meters();
-    println!("a howl at {} Hz, {} notch(es)", m["last_hz"], m["count"]);
-    assert!(m["count"].as_u64() >= Some(1) && (m["last_hz"].as_f64().unwrap() - 2000.0).abs() < 10.0);
+    let meters = suppressor.meters();
+    println!("a howl at {} hertz, {} notch(es)", meters["last_hz"], meters["count"]);
+    assert!(meters["count"].as_u64() >= Some(1) && (meters["last_hz"].as_f64().unwrap() - 2000.0).abs() < 10.0);
 }
 ```
 
@@ -242,15 +243,33 @@ node tools/module-test.mjs Feedback-Suppressor.WBSps.ca
 
 ## How it hears a howl
 
-What leaves the module (its channels mixed) is looked at in 4096-point frames every 2048
-samples. A spectral peak that stands SENS over its neighbours and is above −70 dBFS is followed from frame to frame; one
-that grows, half a decibel or more a frame, three frames in a row, is a howl. A steady tone of music does not grow, and a
-note starting grows for at most two frames, so neither is notched. The notches are peaking filters on every channel
-alike; they add no delay.
+- The detector mixes the channels of the output. It reads a frame of 4096 points each 2048 samples.
+- It follows a spectral peak that is SENS above its neighbours and above −70 dBFS.
+- A peak is a howl when it grows by 0.5 dB or more in three frames in a row.
+- A steady tone does not grow. The start of a note grows for a maximum of two frames. Thus music gets no notch.
+- The notches are peaking filters, the same on each channel. They add no delay.
+
+## MIDI 2.0
+
+The draft profile is in [midi/README.md](midi/README.md) and [midi/profile.json](midi/profile.json). `tools/midi2_profiles.py` writes these files. Do not edit them.
+
+- The profile identifier is `7D 00 00 13 01` (bucket CONTROL, 19). `7D` is the development manufacturer identifier.
+- The parameters of this module start with `racks/m401f/`.
+- The profile also lists the parameters of the other inserts, because all inserts use the `racks` plugin.
+
+## Install and deploy
+
+- **Tap:** download a release of the [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap). As an alternative, build it in its folder with `cargo build --release`.
+- **Tap on Linux:** `linux/install.sh` installs the build as a user service. The Tap README gives the Windows and macOS steps.
+- **DSP (Digital Signal Processing):** Ward-Beck-Plugin-Core takes this crate by its git URL. Build the Tap again to get a change.
+- **Local build:** in a WBSps.ca checkout, `.cargo/config.toml` uses the clone in the Tap's `modules/Feedback-Suppressor.WBSps.ca/`.
+- **Face:** this repository is a submodule of [XTM.WBSps.ca](https://github.com/WardBeckSystems/XTM.WBSps.ca). Commit here first. Then update the submodule pointer in the XTM.
+- **Check:** in the XTM folder, run `node tools/module-test.mjs Feedback-Suppressor.WBSps.ca`.
+- **Publish (maintainer only):** in the XTM folder, run `tools/deploy-window.sh "<short description>"`. This command builds the site, uploads it, commits and pushes.
 
 ## Where the code is
 
-This repo holds both halves: the DSP, Rust in [`rust/`](rust/Cargo.toml) (crate `wbs-feedback-suppressor`,
+This repository holds the two parts: the DSP (Digital Signal Processing), Rust in [`rust/`](rust/Cargo.toml) (crate `wbs-feedback-suppressor`,
 `cargo test` there: the feedback loop and the music tests), and the face, [`web/M401F.ts`](web/M401F.ts).
 [Ward-Beck-Plugin-Core](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core) takes the crate by git URL and wraps it
 as an insert (`inserts/src/repo_modules.rs`, golden file `inserts/tests/golden/M401F.json`); the
