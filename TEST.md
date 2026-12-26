@@ -18,11 +18,11 @@ node tools/module-test.mjs Feedback-Suppressor.WBSps.ca
 ```
 
 It runs what [test/module-test.json](test/module-test.json) lists: links, the DSP tests, the XTM opened headless on
-PROCESSING → ECHO (ten M401F with their screens), and `/api/racks` when the Tap answers.
+FILTERS → ECHO (ten M401F with their screens), and `/api/racks` when the Tap answers.
 
 ## By hand
 
-Start the Audio Tap (`http://localhost:8467`) and open the XTM, PROCESSING → ECHO, the second bucket.
+Start the Audio Tap (`http://localhost:8467`) and open the XTM, FILTERS → ECHO, the second bucket.
 
 1. On an M401F pick the flow that feeds a loudspeaker on the RECEIVER, and send `<source>.FeedbackFree` to it instead.
 2. With a microphone open in front of the loudspeaker, raise its gain slowly until it starts to ring: HOWL lights, a

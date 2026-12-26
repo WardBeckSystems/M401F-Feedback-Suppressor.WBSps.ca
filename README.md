@@ -10,7 +10,7 @@ The **M401F Feedback Suppressor** (2026|59) finds each howl and puts a narrow no
 Suppressor family.
 
 - Use it for a venue PA (Public Address), a press room, a studio audience, a talkback loudspeaker or a presenter's wedge.
-- The XTM (Ward-Beck XTM console) shows ten of them in PROCESSING → ECHO, the second bucket.
+- The XTM (Ward-Beck XTM console) shows ten of them in FILTERS → ECHO, the second bucket.
 
 ## Front
 
