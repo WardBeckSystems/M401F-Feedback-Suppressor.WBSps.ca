@@ -2,6 +2,10 @@
 
 ## Automated
 
+From a clone of this repository alone: `node test/run.mjs` (it fetches the shell that
+[module-interface.json](module-interface.json) names and writes `test/results/`; the guide is "Test a module" in the XTM's
+[docs/SDK.md](https://github.com/WardBeckSystems/XTM.WBSps.ca/blob/main/docs/SDK.md#test-a-module)).
+
 DSP: `cargo test` in [`rust/`](rust/Cargo.toml) runs
 
 - a simulated feedback loop (10 ms back to its input through two room resonances, the loop gain rising from −6 dB to
