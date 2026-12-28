@@ -1,0 +1,216 @@
+{
+  "format": 1,
+  "devices": [
+    {
+      "device": "M401F",
+      "title": "Feedback Suppressor",
+      "plugin": "racks",
+      "source": [
+        "rust/src/lib.rs"
+      ],
+      "blocks": [
+        {
+          "id": "input",
+          "label": "INPUT",
+          "role": "input",
+          "does": "Planar audio of the flow, processed in place"
+        },
+        {
+          "id": "chain_on",
+          "label": "CHAIN ON",
+          "role": "switch",
+          "does": "Insert off in the chain: the whole insert is bypassed, pre and post stage included",
+          "parameters": [
+            "racks/m401f/on"
+          ]
+        },
+        {
+          "id": "pre_gain",
+          "label": "PRE GAIN",
+          "role": "gain",
+          "does": "Host pre stage (Ward-Beck-Plugin-Core): -20 to +40 dB",
+          "parameters": [
+            "racks/m401f/pre_gain_db"
+          ]
+        },
+        {
+          "id": "drive_in",
+          "label": "DRIVE IN",
+          "role": "dynamics",
+          "does": "Soft clip tanh(k x) / tanh(k), k = drive % / 10; none at 0 %",
+          "parameters": [
+            "racks/m401f/pre_drive"
+          ]
+        },
+        {
+          "id": "in_switch",
+          "label": "IN",
+          "role": "switch",
+          "does": "IN out: straight through, detector stops",
+          "parameters": [
+            "racks/m401f/insert"
+          ]
+        },
+        {
+          "id": "notches",
+          "label": "12 NOTCHES",
+          "role": "filter",
+          "does": "Peaking biquads in series on every channel: 8 dynamic, 4 static; WIDTH 1/10 to 1/80 octave",
+          "parameters": [
+            "racks/m401f/width"
+          ]
+        },
+        {
+          "id": "mono",
+          "label": "MONO SUM",
+          "role": "mixer",
+          "does": "Average of the channels after the notches, into a 4096 sample ring"
+        },
+        {
+          "id": "spectrum",
+          "label": "FFT",
+          "role": "processor",
+          "does": "4096 point Hann window every 2048 samples"
+        },
+        {
+          "id": "peaks",
+          "label": "PEAK PICKER",
+          "role": "detector",
+          "does": "Peaks from 60 Hz to 0.45 x rate, over -70 dBFS and SENS (6 to 24 dB) above the neighbour bins; 8 strongest",
+          "parameters": [
+            "racks/m401f/sens_db"
+          ]
+        },
+        {
+          "id": "tracker",
+          "label": "GROWTH TRACKER",
+          "role": "detector",
+          "does": "Follows peaks within 1.5 bins; 3 rises in a row of 0.5 dB or more = howl"
+        },
+        {
+          "id": "allocator",
+          "label": "NOTCH ALLOCATOR",
+          "role": "control",
+          "does": "New notch at DEPTH (6 to 18 dB), a repeat deepens by 3 dB to 18; SETUP fills static notches first",
+          "parameters": [
+            "racks/m401f/depth_db",
+            "racks/m401f/setup"
+          ]
+        },
+        {
+          "id": "release",
+          "label": "RELEASE / CLEAR",
+          "role": "control",
+          "does": "Dynamic notch removed after 30 s with no howl; CLEAR removes dynamic notches (all in SETUP)",
+          "parameters": [
+            "racks/m401f/clear"
+          ]
+        },
+        {
+          "id": "meter",
+          "label": "HOWL DISPLAY",
+          "role": "meter",
+          "does": "HOWL lamp for 1 s, last frequency, lamps N1 to N12"
+        },
+        {
+          "id": "drive_out",
+          "label": "DRIVE OUT",
+          "role": "dynamics",
+          "does": "The same soft clip after the module",
+          "parameters": [
+            "racks/m401f/out_drive"
+          ]
+        },
+        {
+          "id": "trim_out",
+          "label": "OUTPUT TRIM",
+          "role": "gain",
+          "does": "Host post stage: -20 to +20 dB",
+          "parameters": [
+            "racks/m401f/out_db"
+          ]
+        },
+        {
+          "id": "output",
+          "label": "OUTPUT",
+          "role": "output",
+          "does": "The flow after the insert"
+        }
+      ],
+      "connections": [
+        [
+          "input",
+          "chain_on"
+        ],
+        [
+          "chain_on",
+          "pre_gain"
+        ],
+        [
+          "pre_gain",
+          "drive_in"
+        ],
+        [
+          "drive_in",
+          "in_switch"
+        ],
+        [
+          "in_switch",
+          "notches"
+        ],
+        [
+          "notches",
+          "mono"
+        ],
+        [
+          "mono",
+          "spectrum"
+        ],
+        [
+          "spectrum",
+          "peaks"
+        ],
+        [
+          "peaks",
+          "tracker"
+        ],
+        [
+          "tracker",
+          "allocator",
+          "control"
+        ],
+        [
+          "tracker",
+          "meter",
+          "control"
+        ],
+        [
+          "allocator",
+          "notches",
+          "control"
+        ],
+        [
+          "release",
+          "notches",
+          "control"
+        ],
+        [
+          "notches",
+          "drive_out"
+        ],
+        [
+          "drive_out",
+          "trim_out"
+        ],
+        [
+          "trim_out",
+          "output"
+        ],
+        [
+          "chain_on",
+          "output"
+        ]
+      ]
+    }
+  ]
+}

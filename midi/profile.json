@@ -30,7 +30,8 @@
       "resources": [
         "ResourceList",
         "DeviceInfo",
-        "State"
+        "State",
+        "X-Blocks"
       ],
       "parameters": [
         {
@@ -104,6 +105,212 @@
           "max": 80.0,
           "step": 1.0,
           "unit": "1/oct"
+        }
+      ],
+      "blocks": [
+        {
+          "name": "M401F/input",
+          "label": "INPUT",
+          "role": "input",
+          "parameters": []
+        },
+        {
+          "name": "M401F/chain_on",
+          "label": "CHAIN ON",
+          "role": "switch",
+          "parameters": [
+            "racks/m401f/on"
+          ]
+        },
+        {
+          "name": "M401F/pre_gain",
+          "label": "PRE GAIN",
+          "role": "gain",
+          "parameters": [
+            "racks/m401f/pre_gain_db"
+          ]
+        },
+        {
+          "name": "M401F/drive_in",
+          "label": "DRIVE IN",
+          "role": "dynamics",
+          "parameters": [
+            "racks/m401f/pre_drive"
+          ]
+        },
+        {
+          "name": "M401F/in_switch",
+          "label": "IN",
+          "role": "switch",
+          "parameters": [
+            "racks/m401f/insert"
+          ]
+        },
+        {
+          "name": "M401F/notches",
+          "label": "12 NOTCHES",
+          "role": "filter",
+          "parameters": [
+            "racks/m401f/width"
+          ]
+        },
+        {
+          "name": "M401F/mono",
+          "label": "MONO SUM",
+          "role": "mixer",
+          "parameters": []
+        },
+        {
+          "name": "M401F/spectrum",
+          "label": "FFT",
+          "role": "processor",
+          "parameters": []
+        },
+        {
+          "name": "M401F/peaks",
+          "label": "PEAK PICKER",
+          "role": "detector",
+          "parameters": [
+            "racks/m401f/sens_db"
+          ]
+        },
+        {
+          "name": "M401F/tracker",
+          "label": "GROWTH TRACKER",
+          "role": "detector",
+          "parameters": []
+        },
+        {
+          "name": "M401F/allocator",
+          "label": "NOTCH ALLOCATOR",
+          "role": "control",
+          "parameters": [
+            "racks/m401f/depth_db",
+            "racks/m401f/setup"
+          ]
+        },
+        {
+          "name": "M401F/release",
+          "label": "RELEASE / CLEAR",
+          "role": "control",
+          "parameters": [
+            "racks/m401f/clear"
+          ]
+        },
+        {
+          "name": "M401F/meter",
+          "label": "HOWL DISPLAY",
+          "role": "meter",
+          "parameters": []
+        },
+        {
+          "name": "M401F/drive_out",
+          "label": "DRIVE OUT",
+          "role": "dynamics",
+          "parameters": [
+            "racks/m401f/out_drive"
+          ]
+        },
+        {
+          "name": "M401F/trim_out",
+          "label": "OUTPUT TRIM",
+          "role": "gain",
+          "parameters": [
+            "racks/m401f/out_db"
+          ]
+        },
+        {
+          "name": "M401F/output",
+          "label": "OUTPUT",
+          "role": "output",
+          "parameters": []
+        }
+      ],
+      "connections": [
+        {
+          "source": "M401F/input",
+          "destination": "M401F/chain_on",
+          "control": false
+        },
+        {
+          "source": "M401F/chain_on",
+          "destination": "M401F/pre_gain",
+          "control": false
+        },
+        {
+          "source": "M401F/pre_gain",
+          "destination": "M401F/drive_in",
+          "control": false
+        },
+        {
+          "source": "M401F/drive_in",
+          "destination": "M401F/in_switch",
+          "control": false
+        },
+        {
+          "source": "M401F/in_switch",
+          "destination": "M401F/notches",
+          "control": false
+        },
+        {
+          "source": "M401F/notches",
+          "destination": "M401F/mono",
+          "control": false
+        },
+        {
+          "source": "M401F/mono",
+          "destination": "M401F/spectrum",
+          "control": false
+        },
+        {
+          "source": "M401F/spectrum",
+          "destination": "M401F/peaks",
+          "control": false
+        },
+        {
+          "source": "M401F/peaks",
+          "destination": "M401F/tracker",
+          "control": false
+        },
+        {
+          "source": "M401F/tracker",
+          "destination": "M401F/allocator",
+          "control": true
+        },
+        {
+          "source": "M401F/tracker",
+          "destination": "M401F/meter",
+          "control": true
+        },
+        {
+          "source": "M401F/allocator",
+          "destination": "M401F/notches",
+          "control": true
+        },
+        {
+          "source": "M401F/release",
+          "destination": "M401F/notches",
+          "control": true
+        },
+        {
+          "source": "M401F/notches",
+          "destination": "M401F/drive_out",
+          "control": false
+        },
+        {
+          "source": "M401F/drive_out",
+          "destination": "M401F/trim_out",
+          "control": false
+        },
+        {
+          "source": "M401F/trim_out",
+          "destination": "M401F/output",
+          "control": false
+        },
+        {
+          "source": "M401F/chain_on",
+          "destination": "M401F/output",
+          "control": false
         }
       ]
     }

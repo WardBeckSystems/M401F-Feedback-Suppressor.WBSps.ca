@@ -1,5 +1,51 @@
 # M401F-Feedback-Suppressor.WBSps.ca
 
+<!-- made:blocks -->
+## Block diagrams
+
+Solid lines: audio or data. Dotted lines: side chain or control. What each block does: [BLOCKS.md](BLOCKS.md).
+
+### M401F Feedback Suppressor
+
+```mermaid
+flowchart LR
+    M401F__input(["INPUT"])
+    M401F__chain_on{{"CHAIN ON"}}
+    M401F__pre_gain[/"PRE GAIN"\]
+    M401F__drive_in["DRIVE IN"]
+    M401F__in_switch{{"IN"}}
+    M401F__notches["12 NOTCHES"]
+    M401F__mono(("MONO SUM"))
+    M401F__spectrum["FFT"]
+    M401F__peaks>"PEAK PICKER"]
+    M401F__tracker>"GROWTH TRACKER"]
+    M401F__allocator[["NOTCH ALLOCATOR"]]
+    M401F__release[["RELEASE / CLEAR"]]
+    M401F__meter>"HOWL DISPLAY"]
+    M401F__drive_out["DRIVE OUT"]
+    M401F__trim_out[/"OUTPUT TRIM"\]
+    M401F__output(["OUTPUT"])
+    M401F__input --> M401F__chain_on
+    M401F__chain_on --> M401F__pre_gain
+    M401F__pre_gain --> M401F__drive_in
+    M401F__drive_in --> M401F__in_switch
+    M401F__in_switch --> M401F__notches
+    M401F__notches --> M401F__mono
+    M401F__mono --> M401F__spectrum
+    M401F__spectrum --> M401F__peaks
+    M401F__peaks --> M401F__tracker
+    M401F__tracker -.-> M401F__allocator
+    M401F__tracker -.-> M401F__meter
+    M401F__allocator -.-> M401F__notches
+    M401F__release -.-> M401F__notches
+    M401F__notches --> M401F__drive_out
+    M401F__drive_out --> M401F__trim_out
+    M401F__trim_out --> M401F__output
+    M401F__chain_on --> M401F__output
+```
+
+<!-- /made:blocks -->
+
 <!-- made:top -->
 | Module | What it does | Live module | Archive document | Core code |
 |---|---|---|---|---|
