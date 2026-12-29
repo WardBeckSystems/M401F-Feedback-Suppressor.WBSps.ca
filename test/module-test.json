@@ -2,7 +2,7 @@
   "views": [
     {"view": "echo", "tab": 2, "minModules": 10, "models": ["M401F"], "selectors": {"[data-ir-screen]": 10}}
   ],
-  "rust": {"manifest": "modules/Feedback-Suppressor.WBSps.ca/rust/Cargo.toml"},
+  "rust": {"manifest": "modules/SUB MODULE - Feedback-Suppressor.WBSps.ca/rust/Cargo.toml"},
   "api": [
     {"path": "/api/racks", "keys": ["modules", "racks"]}
   ]
