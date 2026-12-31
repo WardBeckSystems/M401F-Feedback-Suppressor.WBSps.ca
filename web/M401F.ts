@@ -28,30 +28,30 @@ const COLUMNS = [9, 21.5, 34, 46.5];
 const ROWS = [168.5, 160, 151.5];
 
 const PANEL: Panel = {
-  w: WIDTH, top: 196, bottom: 20,
+  width: WIDTH, top: 196, bottom: 20,
   items: [
-    { kind: 'html', key: 'hz', at: [WIDTH / 2, 186], w: 50 },
-    { kind: 'text', at: [WIDTH / 2, 175.6], s: 'NOTCHES', size: 2.1 },
+    { kind: 'html', key: 'hz', at: [WIDTH / 2, 186], width: 50 },
+    { kind: 'text', at: [WIDTH / 2, 175.6], text: 'NOTCHES', size: 2.1 },
     ...ROWS.flatMap((vertical, row) => COLUMNS.map((horizontal, column) => {
       const notchNumber = row * 4 + column + 1;
       return { kind: 'led' as const, label: row < 2 ? `notch ${notchNumber} (dynamic)` : `static notch ${notchNumber - 8}`, at: [horizontal, vertical] as [number, number], colour: row < 2 ? 'green' as const : 'amber' as const, meter: `n${notchNumber}`, size: 4.2 };
     })),
-    { kind: 'text', at: [WIDTH / 2, 145.4], s: 'STATIC', size: 2.0 },
-    { kind: 'knob', flute: true, key: 'depth_db', label: 'DEPTH', at: [LEFT, 128], d: 11, min: 6, max: 18, step: 0.5, unit: 'dB', scale: [[6, '6'], [12, '12'], [18, '18']] },
-    { kind: 'text', at: [LEFT, 115], s: 'DEPTH dB' },
-    { kind: 'knob', flute: true, key: 'width', label: 'WIDTH', at: [RIGHT, 128], d: 11, min: 10, max: 80, step: 1, log: true, fmt: (value) => `1/${Math.round(value)} oct`, scale: [[10, '10'], [20, '20'], [40, '40'], [80, '80']] },
-    { kind: 'text', at: [RIGHT, 115], s: 'WIDTH 1/oct' },
-    { kind: 'knob', flute: true, key: 'sens_db', label: 'SENS', at: [LEFT, 100], d: 11, min: 6, max: 24, step: 0.5, unit: 'dB', scale: [[6, '6'], [12, '12'], [24, '24']] },
-    { kind: 'text', at: [LEFT, 87], s: 'SENS dB' },
+    { kind: 'text', at: [WIDTH / 2, 145.4], text: 'STATIC', size: 2.0 },
+    { kind: 'knob', flute: true, key: 'depth_db', label: 'DEPTH', at: [LEFT, 128], diameter: 11, minimum: 6, maximum: 18, step: 0.5, unit: 'dB', scale: [[6, '6'], [12, '12'], [18, '18']] },
+    { kind: 'text', at: [LEFT, 115], text: 'DEPTH dB' },
+    { kind: 'knob', flute: true, key: 'width', label: 'WIDTH', at: [RIGHT, 128], diameter: 11, minimum: 10, maximum: 80, step: 1, log: true, fmt: (value) => `1/${Math.round(value)} oct`, scale: [[10, '10'], [20, '20'], [40, '40'], [80, '80']] },
+    { kind: 'text', at: [RIGHT, 115], text: 'WIDTH 1/oct' },
+    { kind: 'knob', flute: true, key: 'sens_db', label: 'SENS', at: [LEFT, 100], diameter: 11, minimum: 6, maximum: 24, step: 0.5, unit: 'dB', scale: [[6, '6'], [12, '12'], [24, '24']] },
+    { kind: 'text', at: [LEFT, 87], text: 'SENS dB' },
     { kind: 'led', label: 'HOWL (a howl caught in the last second)', at: [RIGHT, 102], colour: 'red', meter: 'howl', size: 4 },
-    { kind: 'text', at: [RIGHT, 95.6], s: 'HOWL', size: 2.1 },
-    { kind: 'push', key: 'setup', label: 'SETUP (sound check: howls go to the static notches)', at: [LEFT, 66], d: 9.2, colour: 'yellow' },
-    { kind: 'text', at: [LEFT, 58.6], s: 'SETUP', size: 2.2 },
-    { kind: 'push', key: 'clear', label: 'CLEAR (forget the dynamic notches; with SETUP: all)', at: [RIGHT, 66], d: 9.2, colour: 'black' },
-    { kind: 'text', at: [RIGHT, 58.6], s: 'CLEAR', size: 2.2 },
+    { kind: 'text', at: [RIGHT, 95.6], text: 'HOWL', size: 2.1 },
+    { kind: 'push', key: 'setup', label: 'SETUP (sound check: howls go to the static notches)', at: [LEFT, 66], diameter: 9.2, colour: 'yellow' },
+    { kind: 'text', at: [LEFT, 58.6], text: 'SETUP', size: 2.2 },
+    { kind: 'push', key: 'clear', label: 'CLEAR (forget the dynamic notches; with SETUP: all)', at: [RIGHT, 66], diameter: 9.2, colour: 'black' },
+    { kind: 'text', at: [RIGHT, 58.6], text: 'CLEAR', size: 2.2 },
     { kind: 'led', label: 'IN', at: [WIDTH / 2, 46], colour: 'red', meter: 'lamp' },
     { kind: 'wire', from: [WIDTH / 2, 46], to: [WIDTH / 2, 34] },
-    { kind: 'push', key: 'insert', label: 'IN (lit: suppressing)', at: [WIDTH / 2, 34], d: 9, colour: 'red' },
+    { kind: 'push', key: 'insert', label: 'IN (lit: suppressing)', at: [WIDTH / 2, 34], diameter: 9, colour: 'red' },
     // its short name letter over letter beside the key (user, 2026-12-13: every on key named as the M466's `EQ` / `INS`)
     keyName('FBS', [WIDTH / 2, 34]),
   ],
