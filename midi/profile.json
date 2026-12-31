@@ -30,16 +30,45 @@
       "resources": [
         "ResourceList",
         "DeviceInfo",
-        "State",
+        "X-State",
+        "X-ParameterList",
+        "X-Blocks",
         "X-Blocks"
       ],
       "parameters": [
         {
+          "path": "inputs/racks/mNf-read-N/source",
+          "group": "input",
+          "kind": "text"
+        },
+        {
+          "path": "inputs/racks/mNf-read-N/state",
+          "group": "input",
+          "kind": "enum",
+          "options": [
+            "null",
+            "connected",
+            "silent",
+            "active"
+          ]
+        },
+        {
+          "path": "inputs/racks/mNf-read-N/level_db",
+          "group": "input",
+          "kind": "number",
+          "min": -120.0,
+          "max": 24.0,
+          "step": 1.0,
+          "unit": "dB"
+        },
+        {
           "path": "racks/m401f/clear",
+          "group": "parameter",
           "kind": "action"
         },
         {
           "path": "racks/m401f/depth_db",
+          "group": "parameter",
           "kind": "number",
           "min": 6.0,
           "max": 18.0,
@@ -48,14 +77,17 @@
         },
         {
           "path": "racks/m401f/insert",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m401f/on",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m401f/out_db",
+          "group": "parameter",
           "kind": "number",
           "min": -20.0,
           "max": 20.0,
@@ -64,6 +96,7 @@
         },
         {
           "path": "racks/m401f/out_drive",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 100.0,
@@ -72,6 +105,7 @@
         },
         {
           "path": "racks/m401f/pre_drive",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 100.0,
@@ -80,6 +114,7 @@
         },
         {
           "path": "racks/m401f/pre_gain_db",
+          "group": "parameter",
           "kind": "number",
           "min": -20.0,
           "max": 40.0,
@@ -88,6 +123,7 @@
         },
         {
           "path": "racks/m401f/sens_db",
+          "group": "parameter",
           "kind": "number",
           "min": 6.0,
           "max": 24.0,
@@ -96,10 +132,12 @@
         },
         {
           "path": "racks/m401f/setup",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m401f/width",
+          "group": "parameter",
           "kind": "number",
           "min": 10.0,
           "max": 80.0,
