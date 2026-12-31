@@ -149,13 +149,7 @@ Hold the model number M401F for 0.6 s: the board opens.
 <!-- made:use -->
 Open the XTM at [#echo-2](https://xtm.wbsps.ca/#echo-2). The [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap) must run on the same computer.
 
-1. PUSH the bottom screw.
-2. PICK the microphone at RECEIVER.
-3. PUSH the screw again to close it.
-4. PICK .FeedbackFree at an M470W HEADPHONE.
-5. PUSH LISTEN at that M470W.
-6. TURN its knob up until it rings.
-7. WATCH HOWL light. A notch stops the ring.
+The steps of each job are in the [Manual](#manual).
 <!-- /made:use -->
 
 1. At RECEIVER, pick the flow that feeds the loudspeaker.
