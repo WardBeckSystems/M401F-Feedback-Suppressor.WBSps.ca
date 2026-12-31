@@ -1,0 +1,143 @@
+{
+  "modules": [
+    {
+      "model": "M401F",
+      "name": "Feedback Suppressor",
+      "purpose": "The M401F finds a howl from a loudspeaker and a microphone and removes it with a narrow notch. Use it on a microphone that is near its loudspeaker.",
+      "works": "The Audio Tap runs the M401F as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .FeedbackFree at the end; the source flow does not change. The module looks for a tone that grows fast above the others, then puts a notch on it. Eight notches are dynamic and go away after 30 s without a howl. Four notches are static and stay until you clear them. The module adds no delay.",
+      "controls": [
+        {
+          "name": "RECEIVER",
+          "does": "Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .FeedbackFree, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel.",
+          "where": "In the drawer under the bottom screw"
+        },
+        {
+          "name": "Frequency screen",
+          "does": "Shows the frequency of the last howl, in Hz.",
+          "match": [
+            "[data-ir-screen=\"hz\"]"
+          ]
+        },
+        {
+          "name": "NOTCHES",
+          "does": "Eight green lamps. Each lights while a dynamic notch works.",
+          "match": [
+            "[data-ir-lamp=\"n1\"], [data-ir-lamp=\"n2\"], [data-ir-lamp=\"n3\"], [data-ir-lamp=\"n4\"], [data-ir-lamp=\"n5\"], [data-ir-lamp=\"n6\"], [data-ir-lamp=\"n7\"], [data-ir-lamp=\"n8\"]"
+          ]
+        },
+        {
+          "name": "STATIC",
+          "does": "Four amber lamps. Each lights while a static notch works.",
+          "match": [
+            "[data-ir-lamp=\"n9\"], [data-ir-lamp=\"n10\"], [data-ir-lamp=\"n11\"], [data-ir-lamp=\"n12\"]"
+          ]
+        },
+        {
+          "name": "DEPTH",
+          "does": "Sets how deep a new notch is, from 6 to 18 dB. It starts at 12 dB. A howl that comes back makes its notch 3 dB deeper.",
+          "match": [
+            "depth_db"
+          ]
+        },
+        {
+          "name": "WIDTH",
+          "does": "Sets how wide a notch is, from 1/10 to 1/80 octave. It starts at 1/20.",
+          "match": [
+            "width"
+          ]
+        },
+        {
+          "name": "SENS",
+          "does": "Sets how far a tone must stand out before the module calls it a howl, from 6 to 24 dB. It starts at 12 dB. A lower value reacts sooner.",
+          "match": [
+            "sens_db"
+          ]
+        },
+        {
+          "name": "HOWL",
+          "does": "The red lamp lights for one second when the module catches a howl.",
+          "match": [
+            "[data-ir-lamp=\"howl\"]"
+          ]
+        },
+        {
+          "name": "SETUP",
+          "does": "While this yellow key is in, new howls go to the static notches. It starts out.",
+          "match": [
+            "setup"
+          ]
+        },
+        {
+          "name": "CLEAR",
+          "does": "Removes the dynamic notches. With SETUP in, it removes all notches.",
+          "match": [
+            "clear"
+          ]
+        },
+        {
+          "name": "IN lamp",
+          "does": "The red lamp lights while the module is in.",
+          "match": [
+            "[data-ir-lamp=\"lamp\"]"
+          ]
+        },
+        {
+          "name": "FBS",
+          "does": "The red key puts the module in or out. It starts in. When it is out, the sound goes straight through.",
+          "match": [
+            "insert"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "set the module at a sound check",
+          "steps": [
+            "Push the bottom screw, pick the microphone at RECEIVER, then push the screw again.",
+            "Send the .FeedbackFree flow to the loudspeaker.",
+            "Push FBS until the IN lamp lights, then push SETUP in.",
+            "Turn the loudspeaker level up slowly until it howls.",
+            "Wait until HOWL lights and the howl stops, then repeat.",
+            "Push SETUP out."
+          ],
+          "result": "The amber lamps show the static notches for the tones of this room."
+        },
+        {
+          "title": "remove old notches after a move",
+          "steps": [
+            "Push SETUP in.",
+            "Push CLEAR.",
+            "Push SETUP out.",
+            "Do the sound check again."
+          ],
+          "result": "All notch lamps are out, and the module starts again for the new place."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The module puts notches on music.",
+          "cause": "SENS is low, and a long note looks like a howl.",
+          "remedy": "Turn SENS up, then push CLEAR."
+        },
+        {
+          "sign": "The howl comes back again and again.",
+          "cause": "The loudspeaker level is too high for the place.",
+          "remedy": "Turn the level down, or move the microphone away from the loudspeaker."
+        },
+        {
+          "sign": "The loudspeaker still howls.",
+          "cause": "The loudspeaker gets the source flow, not the output of the module.",
+          "remedy": "Pick the .FeedbackFree flow at the feed of the loudspeaker."
+        },
+        {
+          "sign": "The face is dark and nothing moves.",
+          "cause": "The Audio Tap does not run on this computer.",
+          "remedy": "Start the Ward-Beck Audio Tap."
+        }
+      ],
+      "notes": [
+        "When all eight dynamic notches work, a new howl takes the place of the oldest one."
+      ]
+    }
+  ]
+}

@@ -58,6 +58,72 @@ Suppressor family.
 - Use it for a venue PA (Public Address), a press room, a studio audience, a talkback loudspeaker or a presenter's wedge.
 - The XTM (Ward-Beck XTM console) shows ten of them in FILTERS → ECHO, the second bucket.
 
+## Manual
+
+<!-- made:manual -->
+The same manual is in the console: put the pointer on the module and press **?**.
+
+### M401F Feedback Suppressor
+
+#### What it is for
+
+The M401F finds a howl from a loudspeaker and a microphone and removes it with a narrow notch. Use it on a microphone that is near its loudspeaker.
+
+#### How it works
+
+The Audio Tap runs the M401F as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .FeedbackFree at the end; the source flow does not change. The module looks for a tone that grows fast above the others, then puts a notch on it. Eight notches are dynamic and go away after 30 s without a howl. Four notches are static and stay until you clear them. The module adds no delay.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **RECEIVER** | In the drawer under the bottom screw. Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .FeedbackFree, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel. |
+| 2 | **Frequency screen** | Shows the frequency of the last howl, in Hz. |
+| 3 | **NOTCHES** | Eight green lamps. Each lights while a dynamic notch works. |
+| 4 | **STATIC** | Four amber lamps. Each lights while a static notch works. |
+| 5 | **DEPTH** | Sets how deep a new notch is, from 6 to 18 dB. It starts at 12 dB. A howl that comes back makes its notch 3 dB deeper. |
+| 6 | **WIDTH** | Sets how wide a notch is, from 1/10 to 1/80 octave. It starts at 1/20. |
+| 7 | **SENS** | Sets how far a tone must stand out before the module calls it a howl, from 6 to 24 dB. It starts at 12 dB. A lower value reacts sooner. |
+| 8 | **HOWL** | The red lamp lights for one second when the module catches a howl. |
+| 9 | **SETUP** | While this yellow key is in, new howls go to the static notches. It starts out. |
+| 10 | **CLEAR** | Removes the dynamic notches. With SETUP in, it removes all notches. |
+| 11 | **IN lamp** | The red lamp lights while the module is in. |
+| 12 | **FBS** | The red key puts the module in or out. It starts in. When it is out, the sound goes straight through. |
+
+#### How to set the module at a sound check
+
+1. Push the bottom screw, pick the microphone at RECEIVER, then push the screw again.
+2. Send the .FeedbackFree flow to the loudspeaker.
+3. Push FBS until the IN lamp lights, then push SETUP in.
+4. Turn the loudspeaker level up slowly until it howls.
+5. Wait until HOWL lights and the howl stops, then repeat.
+6. Push SETUP out.
+
+**Result:** The amber lamps show the static notches for the tones of this room.
+
+#### How to remove old notches after a move
+
+1. Push SETUP in.
+2. Push CLEAR.
+3. Push SETUP out.
+4. Do the sound check again.
+
+**Result:** All notch lamps are out, and the module starts again for the new place.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| The module puts notches on music. | SENS is low, and a long note looks like a howl. | Turn SENS up, then push CLEAR. |
+| The howl comes back again and again. | The loudspeaker level is too high for the place. | Turn the level down, or move the microphone away from the loudspeaker. |
+| The loudspeaker still howls. | The loudspeaker gets the source flow, not the output of the module. | Pick the .FeedbackFree flow at the feed of the loudspeaker. |
+| The face is dark and nothing moves. | The Audio Tap does not run on this computer. | Start the Ward-Beck Audio Tap. |
+
+#### Good to know
+
+- When all eight dynamic notches work, a new howl takes the place of the oldest one.
+<!-- /made:manual -->
+
 ## Front
 
 <!-- made:front -->
